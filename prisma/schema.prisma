@@ -1,0 +1,27 @@
+// Prisma schema (SQLite) untuk menyimpan riwayat request/hasil resolve link.
+
+generator client {
+  provider = "prisma-client"
+  output   = "./generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model LinkEvent {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+
+  ip          String?
+  inputUrl    String
+  videoId     String
+
+  title       String?
+  channel     String?
+  durationSec Int?
+  thumbnail   String?
+
+  @@index([createdAt])
+  @@index([videoId])
+}

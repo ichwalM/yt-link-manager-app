@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      # Simpan file SQLite di volume agar persisten
+      DATABASE_URL: "file:/data/app.db"
+      # Opsional: untuk menampilkan durasi via YouTube Data API
+      # YOUTUBE_API_KEY: "ISI_KEY_ANDA"
+      # Opsional
+      # PORT: "3000"
+    volumes:
+      - app_data:/data
+    restart: unless-stopped
+
+volumes:
+  app_data:
+
